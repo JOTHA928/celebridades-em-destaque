@@ -1,8 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "celebridades-em-destaque",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-02",
   "assets": {
-    "directory": "."
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }
