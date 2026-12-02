@@ -76,7 +76,11 @@ button.danger{background:#b42318}
 <script>
 const $=id=>document.getElementById(id);
 async function api(url,options={}){
- const response=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});
+ const response=await fetch(url,{
+  ...options,
+  credentials:'include',
+  headers:{'Content-Type':'application/json',...(options.headers||{})}
+ });
  const data=await response.json().catch(()=>({error:'Resposta inválida'}));
  if(!response.ok)throw new Error(data.error||'Ocorreu um erro');
  return data;
