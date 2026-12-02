@@ -248,10 +248,15 @@ async function deletePost(id) {
 }
 
 async function logout() {
+  document.cookie = 'ced_session=; Max-Age=0; path=/';
   try {
-    await api('/api/logout', { method: 'POST' });
+    await fetch('/api/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
   } finally {
-    location.reload();
+    location.replace('/admin?logout=' + Date.now());
   }
 }
 
