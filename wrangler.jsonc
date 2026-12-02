@@ -7,5 +7,12 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "celebridades_db",
+      "database_id": "COLE_SEU_DATABASE_ID_AQUI"
+    }
+  ]
 }
