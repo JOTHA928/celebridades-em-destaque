@@ -88,7 +88,7 @@ const $ = id => document.getElementById(id);
 async function api(url, options = {}) {
   const response = await fetch(url, {
     ...options,
-    credentials: 'same-origin',
+    credentials: 'include',',
     headers: {
       'Content-Type': 'application/json',
       ...(options.headers || {})
